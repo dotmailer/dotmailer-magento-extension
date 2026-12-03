@@ -38,12 +38,6 @@ INSERT INTO `core_config_data` (`scope`, `scope_id`, `path`, `value`)
 	ON DUPLICATE KEY UPDATE `value` = '1'
 ```
 
-## Contribution
-
-You are welcome to contribute to Engagement Cloud for Magento! You can either:
-- Report a bug: create a [GitHub issue](https://github.com/dotmailer/dotmailer-magento-extension/issues/new) including description, steps to reproduce, Magento and extension version numbers
-- Fix a bug: please fork this repo and submit the Pull Request to our [Develop branch](https://github.com/dotmailer/dotmailer-magento-extension/tree/develop)
-
 # 6.4.30
 
 ###### Bug fixes
@@ -768,3 +762,10 @@ You are welcome to contribute to Engagement Cloud for Magento! You can either:
 * Subscriber Sync - fix the contact id when to unsubscribe.
 * Subscriber Sync Empty Request.
 * Change the time format for filenames.
+
+## Contribution
+You are welcome to contribute to Dotdigital for Magento! You can either:
+- Report a bug: create a [GitHub issue](https://github.com/dotmailer/dotmailer-magento-extension/issues/new) including description, repro steps, Magento and extension version numbers
+- Request a feature on our [roadmap](https://roadmap.dotdigital.com)
+
+You are also welcome to submit a pull request, if this helps illustrate a change or fix, but please note we are unable to merge commits from external authors (i.e. who are not Dotdigital employees) owing to an organization-level ruleset in GitHub. We will always try to give some kind of credit for adopted contributions in our CHANGELOG.md.
