@@ -38,6 +38,11 @@ INSERT INTO `core_config_data` (`scope`, `scope_id`, `path`, `value`)
 	ON DUPLICATE KEY UPDATE `value` = '1'
 ```
 
+# 6.4.31
+
+###### Bug fixes
+- Failed or invalid OAuth token exchanges no longer overwrite an existing Automation Studio refresh token.
+
 # 6.4.30
 
 ###### Bug fixes

@@ -154,22 +154,33 @@ class Dotdigitalgroup_Email_EmailController
             curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
             curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
             curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "POST");
-            curl_setopt($ch, CURLOPT_POST, count($data));
+            curl_setopt($ch, CURLOPT_POST, true);
             curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
             curl_setopt(
                 $ch, CURLOPT_HTTPHEADER,
                 array('Content-Type: application/x-www-form-urlencoded')
             );
 
-            $response = json_decode(curl_exec($ch));
-            if ($response === false) {
+            $result = curl_exec($ch);
+            $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            $response = $result === false ? null : json_decode($result);
+            if ($result === false) {
                 Mage::helper('ddg')->log("Error Number: " . curl_errno($ch));
+            } elseif ($status < 200 || $status >= 300) {
+                Mage::helper('ddg')->log('OAuth token exchange failed: HTTP ' . $status);
+            } elseif (is_object($response) && property_exists($response, 'error')) {
+                Mage::helper('ddg')->log('OAuth token exchange returned an error.');
+            } elseif (isset($response->refresh_token)
+                && is_string($response->refresh_token)
+                && trim($response->refresh_token) !== ''
+            ) {
+                //save the refresh token to the admin user
+                $token = Mage::helper('core')->encrypt($response->refresh_token);
+                $adminUser->setRefreshToken($token)
+                    ->save();
+            } else {
+                Mage::helper('ddg')->log('OAuth token exchange returned an invalid refresh token.');
             }
-
-            //save the refresh token to the admin user
-            $token = Mage::helper('core')->encrypt($response->refresh_token);
-            $adminUser->setRefreshToken($token)
-                ->save();
             //@codingStandardsIgnoreEnd
         }
 
